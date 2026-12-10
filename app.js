@@ -52,6 +52,9 @@ function heading(title, subtitle) {
 const illustrations = {
   moon: {alt:'月光穿过木窗，照在旅人身前的地面上', caption:'举头望明月，低头思故乡。'},
   sea: {alt:'披着长袍的人立在礁石上，远望海浪与山岛', caption:'水何澹澹，山岛竦峙。'},
+  'small-pond': {alt:'一只蜻蜓立在初出水面的尖尖荷叶上', caption:'小荷才露尖尖角，早有蜻蜓立上头。'},
+  jianjia: {alt:'秋水岸边的芦苇沾着白露，薄雾笼罩对岸', caption:'蒹葭苍苍，白露为霜。'},
+  'spring-river-moon': {alt:'明月从春江与海相接的远处升起，江面泛着月光', caption:'春江潮水连海平，海上明月共潮生。'},
   'red-cliff': {alt:'夕阳下的赤壁江岸，白浪撞向峭壁，远处一叶舟', caption:'乱石穿空，惊涛拍岸，卷起千堆雪。'}
 };
 function illustration(p, detail=false) {
@@ -61,7 +64,7 @@ function illustration(p, detail=false) {
   return detail ? '<figure class="poem-art">'+image+'<figcaption>'+art.caption+'</figcaption></figure>' : image;
 }
 function card(p) {
-  const preview = p.lines.length ? p.lines.slice(0,2).join('，')+'。' : '课内近现代诗词';
+  const preview = p.lines.length ? p.lines.slice(0,2).map((line,i)=>line+verseMark(p,i)).join('') : '课内近现代诗词';
   return '<article class="card">'+illustration(p)+'<span class="pill">'+volumeName(p.grade,p.term)+'</span><h3>'+p.title+'</h3><p>'+p.by+'</p><p>'+preview+'</p><a href="#poem/'+p.id+'">'+(progress.read.includes(p.id)?'复习这首诗':'学习这首诗')+'</a></article>';
 }
 function gradeOptions(stage) {
@@ -111,13 +114,21 @@ function library(stage) {
   for (const field of ['#grade','#term','#search']) document.querySelector(field).addEventListener('input',update);
   update();
 }
+function verseText(p, hide=false) {
+  return p.lines.map((line,i)=>{
+    const content = hide && i%2===1
+      ? '<span aria-label="待背诵的诗句">'+'□'.repeat([...line.replace(/\p{P}/gu,'')].length)+'</span>'
+      : line;
+    return content+verseMark(p,i);
+  }).join('<br>');
+}
 function poem(p) {
   const guide = p.translation
-    ? '<dl>'+p.lines.map((line,i)=>'<dt>'+line+'</dt><dd>'+p.translation[i]+'</dd>').join('')+'</dl>'
+    ? '<dl>'+p.lines.map((line,i)=>'<dt>'+line+verseMark(p,i)+'</dt><dd>'+p.translation[i]+'</dd>').join('')+'</dl>'
     : '<p>'+p.summary+'</p>';
   const text = p.source
     ? '<p>请对照教材或打开阅读来源诵读。</p><a class="button secondary" href="'+p.source+'">打开阅读来源</a>'
-    : '<div class="verse" id="verse">'+p.lines.join('<br>')+'</div><button id="recite" class="secondary" aria-pressed="false">开启挖空背诵</button>';
+    : '<div class="verse" id="verse">'+verseText(p)+'</div><button id="recite" class="secondary" aria-pressed="false">开启挖空背诵</button>';
   main.innerHTML = '<div class="breadcrumb"><a href="#library/'+stageOf(p.grade)+'">返回'+stages[stageOf(p.grade)]+'书库</a></div>'+
     heading(p.title,p.by+' · '+volumeName(p.grade,p.term))+
     '<div class="reading"><section class="panel poetry"><h2>原诗</h2>'+text+'</section>'+
@@ -130,8 +141,7 @@ function poem(p) {
     const hide = recite.getAttribute('aria-pressed')==='false';
     recite.setAttribute('aria-pressed', String(hide));
     recite.textContent = hide ? '显示完整原诗' : '开启挖空背诵';
-    document.querySelector('#verse').innerHTML = p.lines.map((line,i)=>hide && i%2===1
-      ? '<span aria-label="待背诵的诗句">'+ '□'.repeat(line.length)+'</span>' : line).join('<br>');
+    document.querySelector('#verse').innerHTML = verseText(p,hide);
     document.querySelector('#guide').hidden = hide;
   };
   document.querySelector('#learned').onclick = ()=>{
@@ -167,7 +177,7 @@ function questions(p) {
   const line=p.lines[blank];
   const distractors = [...new Set(p.lines)].filter(value=>value!==line && value!==p.lines[blank-1]);
   return [
-    {id:p.id,prompt:'“'+p.lines[blank-1]+'”的下一句是什么？',correct:line,options:[line,...shuffle(distractors).slice(0,2)],why:'原诗：'+p.lines[blank-1]+'，'+line+'。'},
+    {id:p.id,prompt:'“'+p.lines[blank-1]+'”的下一句是什么？',correct:line,options:[line,...shuffle(distractors).slice(0,2)],why:'原诗：'+p.lines[blank-1]+verseMark(p,blank-1)+line+verseMark(p,blank)},
     meaning
   ];
 }
@@ -314,7 +324,7 @@ function render() {
   else if(view==='progress') records();
   else {
     main.replaceChildren(document.querySelector('#home').content.cloneNode(true));
-    document.querySelector('#recommended').innerHTML=['moon','sea','red-cliff'].map(key=>card(poems.find(item=>item.id===key))).join('');
+    document.querySelector('#recommended').innerHTML=['moon','sea','red-cliff','small-pond','jianjia','spring-river-moon'].map(key=>card(poems.find(item=>item.id===key))).join('');
   }
   if(location.hash) focusTitle();
 }
