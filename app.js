@@ -175,7 +175,17 @@ const illustrations = {
   "long-song": {"alt": "《长歌行》的水墨插画", "caption": "青青园中葵，朝露待日晞。"},
   "horse": {"alt": "《马诗》的水墨插画", "caption": "大漠沙如雪，燕山月似钩。"},
   "lime": {"alt": "《石灰吟》的水墨插画", "caption": "千锤万凿出深山，烈火焚烧若等闲。"},
-  "bamboo": {"alt": "《竹石》的水墨插画", "caption": "咬定青山不放松，立根原在破岩中。"}
+  "bamboo": {"alt": "《竹石》的水墨插画", "caption": "咬定青山不放松，立根原在破岩中。"},
+  "caiwei": {"alt": "《采薇（节选）》的水墨插画", "caption": "昔我往矣，杨柳依依。"},
+  "yuaner": {"alt": "《送元二使安西》的水墨插画", "caption": "渭城朝雨浥轻尘，客舍青青柳色新。"},
+  "early-spring": {"alt": "《早春呈水部张十八员外》的水墨插画", "caption": "天街小雨润如酥，草色遥看近却无。"},
+  "fish": {"alt": "《江上渔者》的水墨插画", "caption": "江上往来人，但爱鲈鱼美。"},
+  "guazhou": {"alt": "《泊船瓜洲》的水墨插画", "caption": "京口瓜洲一水间，钟山只隔数重山。"},
+  "garden": {"alt": "《游园不值》的水墨插画", "caption": "应怜屐齿印苍苔，小扣柴扉久不开。"},
+  "bao": {"alt": "《卜算子·送鲍浩然之浙东》的水墨插画", "caption": "水是眼波横，山是眉峰聚。"},
+  "huanxisha": {"alt": "《浣溪沙（山下兰芽短浸溪）》的水墨插画", "caption": "山下兰芽短浸溪，松间沙路净无泥，"},
+  "spring-return": {"alt": "《清平乐·春归何处》的水墨插画", "caption": "春归何处？寂寞无行路。"},
+  "wang-changling": {"alt": "《闻王昌龄左迁龙标遥有此寄》的水墨插画", "caption": "杨花落尽子规啼，闻道龙标过五溪。"}
 };
 function illustration(p, detail=false) {
   const artId = p.id==='autumn-mountain-senior' ? 'autumn-mountain' : p.id;
