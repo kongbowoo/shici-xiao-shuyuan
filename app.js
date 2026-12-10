@@ -12,11 +12,20 @@ const originalPoems = [
 ].map(([id,title,by,grade,theme,lines,translation,note,blank,prompt,choices]) =>
   ({id,title,by,grade,theme,lines:lines.split('|'),translation:translation.split('|'),note,blank,prompt,choices:choices.split('|')}));
 
-const gradeNames = ['一','二','三','四','五','六'];
-function volumeName(grade, term) {
-  return gradeNames[grade-1]+'年级'+term+'册';
+const gradeNames = ['一','二','三','四','五','六','七','八','九'];
+const seniorGroups = ['诗','词','曲'];
+const stages = {primary:'小学',junior:'初中',senior:'高中'};
+function stageOf(grade) {
+  return grade<=6 ? 'primary' : grade<=9 ? 'junior' : 'senior';
 }
-const poems = curriculum.flatMap(([grade,term,entries]) =>
+function gradeName(grade) {
+  return grade<=9 ? gradeNames[grade-1]+'年级' : '高中 · '+seniorGroups[grade-10];
+}
+function volumeName(grade, term) {
+  return gradeName(grade)+(term ? term+'册' : '');
+}
+const volumes = [...curriculum,...secondaryCurriculum];
+const poems = volumes.flatMap(([grade,term,entries]) =>
   entries.trim().split('\n').map(row=>{
     const [id,title,by,text,summary,note,source] = row.split('|');
     const original = originalPoems.find(poem=>poem.id===id);
@@ -44,32 +53,50 @@ function card(p) {
   const preview = p.lines.length ? p.lines.slice(0,2).join('，')+'。' : '课内近现代诗词';
   return '<article class="card"><span class="pill">'+volumeName(p.grade,p.term)+'</span><h3>'+p.title+'</h3><p>'+p.by+'</p><p>'+preview+'</p><a href="#poem/'+p.id+'">'+(progress.read.includes(p.id)?'复习这首诗':'学习这首诗')+'</a></article>';
 }
-function rangeFields(withSearch=false) {
-  return '<div class="filters"><label>年级<select id="grade"><option value="">全部年级</option>'+
-    gradeNames.map((name,i)=>'<option value="'+(i+1)+'">'+name+'年级</option>').join('')+
-    '</select></label><label>册次<select id="term"><option value="">上、下册</option><option value="上">上册</option><option value="下">下册</option></select></label>'+
+function gradeOptions(stage) {
+  const grades = [...new Set(volumes.map(([grade])=>grade))];
+  return '<option value="">全部</option>'+grades.filter(grade=>!stage || stageOf(grade)===stage)
+    .map(grade=>'<option value="'+grade+'">'+gradeName(grade)+'</option>').join('');
+}
+function rangeFields(withSearch=false, initialStage='') {
+  return '<div class="filters"><label>学段<select id="stage"><option value="">全部学段</option>'+
+    Object.entries(stages).map(([id,label])=>'<option value="'+id+'" '+(id===initialStage?'selected':'')+'>'+label+'</option>').join('')+
+    '</select></label><label>年级或体裁<select id="grade">'+gradeOptions(initialStage)+'</select></label>'+
+    '<label id="term-label" '+(initialStage==='senior'?'hidden':'')+'>册次<select id="term"><option value="">上、下册</option><option value="上">上册</option><option value="下">下册</option></select></label>'+
     (withSearch ? '<label>搜索篇目<input id="search" type="search" placeholder="诗题、作者或诗句" maxlength="80"></label>' : '')+'</div>';
 }
+function bindStage(update) {
+  const stage = document.querySelector('#stage');
+  stage.addEventListener('change',()=>{
+    document.querySelector('#grade').innerHTML = gradeOptions(stage.value);
+    document.querySelector('#term').value = '';
+    document.querySelector('#term-label').hidden = stage.value==='senior';
+    update();
+  });
+}
 function selection() {
+  const stage = document.querySelector('#stage').value;
   const grade = Number(document.querySelector('#grade').value);
   const term = document.querySelector('#term').value;
   const search = document.querySelector('#search')?.value.trim().toLowerCase() || '';
-  return poems.filter(p=>(!grade || p.grade===grade) && (!term || p.term===term) &&
+  return poems.filter(p=>(!stage || stageOf(p.grade)===stage) && (!grade || p.grade===grade) && (!term || p.term===term) &&
     (!search || [p.title,p.by,...p.lines].some(text=>text.toLowerCase().includes(search))));
 }
-function library() {
-  main.innerHTML = heading('古诗书库','小学一至六年级 · 12 册 · '+poems.length+' 篇')+
-    rangeFields(true)+'<p id="count" class="muted" role="status"></p><div id="cards"></div>'+
-    '<p class="catalog-note">编排参照人教社统编语文配套篇目，涵盖课文、语文园地和古诗词诵读，并补入两篇近现代课内诗词。教材修订可能调整篇目和册次，请与手头课本对照。<a href="'+catalogLink+'">查看编排参考</a></p>';
+function library(stage) {
+  main.innerHTML = heading('古诗书库','小学、初中、高中 · 共 '+poems.length+' 篇')+
+    rangeFields(true,stage)+'<p id="count" class="muted" role="status"></p><div id="cards"></div>'+
+    '<p class="catalog-note">小学按统编语文参考篇目分册；初中精选七至九年级上下册诗词曲；高中参考课程标准推荐篇目，按诗、词、曲分类。</p>'+
+    '<p class="catalog-note"><a href="'+catalogLink+'">小学编排参考</a> <a href="https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220420582344386456.pdf">义务教育语文课标</a> <a href="https://hudong.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html">高中语文课标</a></p>';
   const update = ()=>{
     const results = selection();
     document.querySelector('#count').textContent = '找到 '+results.length+' 篇';
-    const volumes = curriculum.map(([grade,term])=>{
+    const groups = volumes.map(([grade,term])=>{
       const group = results.filter(p=>p.grade===grade && p.term===term);
       return group.length ? '<section class="book-group"><h2>'+volumeName(grade,term)+' <span class="muted">'+group.length+' 篇</span></h2><div class="grid">'+group.map(card).join('')+'</div></section>' : '';
     }).join('');
-    document.querySelector('#cards').innerHTML = volumes || '<p>没有找到匹配的篇目，试试换个关键词或调整年级。</p>';
+    document.querySelector('#cards').innerHTML = groups || '<p>没有找到匹配的篇目，试试换个关键词或调整学习范围。</p>';
   };
+  bindStage(update);
   for (const field of ['#grade','#term','#search']) document.querySelector(field).addEventListener('input',update);
   update();
 }
@@ -80,7 +107,7 @@ function poem(p) {
   const text = p.source
     ? '<p>请对照教材或打开阅读来源诵读。</p><a class="button secondary" href="'+p.source+'">打开阅读来源</a>'
     : '<div class="verse" id="verse">'+p.lines.join('<br>')+'</div><button id="recite" class="secondary" aria-pressed="false">开启挖空背诵</button>';
-  main.innerHTML = '<div class="page"><a href="#library">返回书库</a></div>'+
+  main.innerHTML = '<div class="page"><a href="#library/'+stageOf(p.grade)+'">返回'+stages[stageOf(p.grade)]+'书库</a></div>'+
     heading(p.title,p.by+' · '+volumeName(p.grade,p.term))+
     '<div class="reading"><section class="panel poetry"><h2>原诗</h2>'+text+'</section>'+
     '<section class="panel"><h2>'+(p.translation?'逐句读懂':'读懂诗意')+'</h2>'+
@@ -113,14 +140,19 @@ function shuffle(items) {
   }
   return copy;
 }
+function quizPeers(p) {
+  return poems.filter(other=>other.id!==p.id &&
+    (p.grade<10 ? other.grade===p.grade : stageOf(other.grade)==='senior'));
+}
 function questions(p) {
-  const wrongSummaries = shuffle(poems.filter(other=>other.id!==p.id && other.grade===p.grade && other.summary))
+  const wrongSummaries = shuffle(quizPeers(p).filter(other=>other.summary))
     .slice(0,2).map(other=>other.summary);
   const meaning = p.choices
     ? {id:p.id,prompt:p.prompt,correct:p.choices[0],options:p.choices,why:p.translation.join('')}
     : {id:p.id,prompt:'哪一项最符合《'+p.title+'》的内容？',correct:p.summary,options:[p.summary,...wrongSummaries],why:p.note};
   if (!p.lines.length) return [meaning];
-  const blank = p.blank ?? (1+Math.floor(Math.random()*(p.lines.length-1)));
+  const uniqueTransitions = p.lines.flatMap((line,i)=>i>0 && p.lines.indexOf(p.lines[i-1])===p.lines.lastIndexOf(p.lines[i-1]) ? [i] : []);
+  const blank = p.blank ?? shuffle(uniqueTransitions)[0];
   const line=p.lines[blank];
   const distractors = [...new Set(p.lines)].filter(value=>value!==line && value!==p.lines[blank-1]);
   return [
@@ -142,7 +174,7 @@ const modernPractice = {
 };
 function practiceQuestions(p) {
   const core = questions(p);
-  const peers = poems.filter(other=>other.grade===p.grade && other.id!==p.id);
+  const peers = quizPeers(p);
   const author = p.by.split(' · ').at(-1);
   const comparableAuthors = peers.map(other=>other.by.split(' · ')).filter(parts=>parts.length===2).map(parts=>parts[1]);
   const authorOptions = [...new Set(comparableAuthors)].filter(name=>name!==author);
@@ -166,16 +198,20 @@ function practiceQuestions(p) {
     ...core,
     authorQuestion,
     {id:p.id,prompt:'《'+p.title+'》的开头一句是什么？',correct:first,
-      options:[first,...shuffle(p.lines.slice(1)).slice(0,2)],why:'原诗从“'+first+'”写起。'},
+      options:[first,...shuffle([...new Set(p.lines.slice(1))].filter(line=>line!==first)).slice(0,2)],why:'原诗从“'+first+'”写起。'},
     {id:p.id,prompt:'下面哪一句出自《'+p.title+'》？',correct:last,
       options:[last,...shuffle(nearbyLines).slice(0,2)],why:'“'+last+'”是本篇最后一句。'}
   ];
 }
 function quizSetup() {
   main.innerHTML=heading('闯关测验','练习诗句接龙和诗意理解，提交后查看答案与解析。')+
-    '<section class="panel question"><h2>选择考核范围</h2>'+rangeFields()+
+    '<section class="panel question"><h2>选择考核范围</h2>'+rangeFields(false,'primary')+
     '<p class="muted">每次抽取最多 3 篇，按所选范围考查诗句接龙与诗意理解。</p><button id="start">开始答题</button></section>';
-  document.querySelector('#start').onclick=()=>{
+  const start = document.querySelector('#start');
+  const update = ()=>{ start.disabled = selection().length===0; };
+  bindStage(update);
+  for (const field of ['#grade','#term']) document.querySelector(field).addEventListener('input',update);
+  start.onclick=()=>{
     const chosen=selection();
     begin(shuffle(chosen).slice(0,3).flatMap(questions),'古诗闯关');
   };
@@ -257,7 +293,7 @@ function render() {
     if(a.hash==='#'+(view==='poem'?'library':view)) a.setAttribute('aria-current','page');
     else a.removeAttribute('aria-current');
   });
-  if(view==='library') library();
+  if(view==='library') library(Object.hasOwn(stages,id) ? id : '');
   else if(view==='poem' && p) poem(p);
   else if(view==='quiz' && p) {
     const start = ()=>begin(practiceQuestions(p),p.title+' · 随堂测验',start);
