@@ -135,7 +135,17 @@ const illustrations = {
   "plum-ode": {"alt": "《卜算子·咏梅》的水墨插画", "caption": "卜算子·咏梅"},
   "bee": {"alt": "《蜂》的水墨插画", "caption": "不论平地与山尖，无限风光尽被占。"},
   "jingting": {"alt": "《独坐敬亭山》的水墨插画", "caption": "众鸟高飞尽，孤云独去闲。"},
-  "xinjian": {"alt": "《芙蓉楼送辛渐》的水墨插画", "caption": "寒雨连江夜入吴，平明送客楚山孤。"}
+  "xinjian": {"alt": "《芙蓉楼送辛渐》的水墨插画", "caption": "寒雨连江夜入吴，平明送客楚山孤。"},
+  "border-song": {"alt": "《塞下曲》的水墨插画", "caption": "月黑雁飞高，单于夜遁逃。"},
+  "ink-plum": {"alt": "《墨梅》的水墨插画", "caption": "我家洗砚池头树，朵朵花开淡墨痕。"},
+  "cicada": {"alt": "《蝉》的水墨插画", "caption": "垂緌饮清露，流响出疏桐。"},
+  "qixi": {"alt": "《乞巧》的水墨插画", "caption": "七夕今宵看碧霄，牵牛织女渡河桥。"},
+  "show-son": {"alt": "《示儿》的水墨插画", "caption": "死去元知万事空，但悲不见九州同。"},
+  "linan": {"alt": "《题临安邸》的水墨插画", "caption": "山外青山楼外楼，西湖歌舞几时休。"},
+  "jihai": {"alt": "《己亥杂诗》的水墨插画", "caption": "九州生气恃风雷，万马齐喑究可哀。"},
+  "maple-bridge": {"alt": "《枫桥夜泊》的水墨插画", "caption": "月落乌啼霜满天，江枫渔火对愁眠。"},
+  "changxiangsi": {"alt": "《长相思·山一程》的水墨插画", "caption": "山一程，水一程。"},
+  "fishing-song": {"alt": "《渔歌子》的水墨插画", "caption": "西塞山前白鹭飞，桃花流水鳜鱼肥。"}
 };
 function illustration(p, detail=false) {
   const artId = p.id==='autumn-mountain-senior' ? 'autumn-mountain' : p.id;
