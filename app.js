@@ -105,7 +105,17 @@ const illustrations = {
   "boat-lamp": {"alt": "《舟夜书所见》的水墨插画", "caption": "月黑见渔灯，孤光一点萤。"},
   "cicada-child": {"alt": "《所见》的水墨插画", "caption": "牧童骑黄牛，歌声振林樾。"},
   "jingwen": {"alt": "《赠刘景文》的水墨插画", "caption": "荷尽已无擎雨盖，菊残犹有傲霜枝。"},
-  "night-leaves": {"alt": "《夜书所见》的水墨插画", "caption": "萧萧梧叶送寒声，江上秋风动客情。"}
+  "night-leaves": {"alt": "《夜书所见》的水墨插画", "caption": "萧萧梧叶送寒声，江上秋风动客情。"},
+  "tianmen": {"alt": "《望天门山》的水墨插画", "caption": "天门中断楚江开，碧水东流至此回。"},
+  "west-lake": {"alt": "《饮湖上初晴后雨》的水墨插画", "caption": "水光潋滟晴方好，山色空蒙雨亦奇。"},
+  "baidi": {"alt": "《早发白帝城》的水墨插画", "caption": "朝辞白帝彩云间，千里江陵一日还。"},
+  "lotus-song": {"alt": "《采莲曲》的水墨插画", "caption": "荷叶罗裙一色裁，芙蓉向脸两边开。"},
+  "spring-birds": {"alt": "《绝句（迟日江山丽）》的水墨插画", "caption": "迟日江山丽，春风花草香。"},
+  "huichong": {"alt": "《惠崇春江晚景》的水墨插画", "caption": "竹外桃花三两枝，春江水暖鸭先知。"},
+  "sanqu": {"alt": "《三衢道中》的水墨插画", "caption": "梅子黄时日日晴，小溪泛尽却山行。"},
+  "jiangnan-memory": {"alt": "《忆江南》的水墨插画", "caption": "江南好，风景旧曾谙。"},
+  "new-year": {"alt": "《元日》的水墨插画", "caption": "爆竹声中一岁除，春风送暖入屠苏。"},
+  "qingming": {"alt": "《清明》的水墨插画", "caption": "清明时节雨纷纷，路上行人欲断魂。"}
 };
 function illustration(p, detail=false) {
   const artId = p.id==='autumn-mountain-senior' ? 'autumn-mountain' : p.id;
