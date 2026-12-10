@@ -118,13 +118,13 @@ function poem(p) {
   const text = p.source
     ? '<p>请对照教材或打开阅读来源诵读。</p><a class="button secondary" href="'+p.source+'">打开阅读来源</a>'
     : '<div class="verse" id="verse">'+p.lines.join('<br>')+'</div><button id="recite" class="secondary" aria-pressed="false">开启挖空背诵</button>';
-  main.innerHTML = '<div class="page"><a href="#library/'+stageOf(p.grade)+'">返回'+stages[stageOf(p.grade)]+'书库</a></div>'+
+  main.innerHTML = '<div class="breadcrumb"><a href="#library/'+stageOf(p.grade)+'">返回'+stages[stageOf(p.grade)]+'书库</a></div>'+
     heading(p.title,p.by+' · '+volumeName(p.grade,p.term))+
     '<div class="reading"><section class="panel poetry"><h2>原诗</h2>'+text+'</section>'+
-    '<section class="panel"><h2>'+(p.translation?'逐句读懂':'读懂诗意')+'</h2>'+
+    '<div class="reading-side"><section class="panel"><h2>'+(p.translation?'逐句读懂':'读懂诗意')+'</h2>'+
     '<div id="guide">'+guide+'<p><strong>词语小注</strong>　'+p.note+'</p></div>'+
-    '<button id="learned" '+(progress.read.includes(p.id)?'disabled':'')+'>'+(progress.read.includes(p.id)?'已标记学过':'标记为已学')+
-    '</button><a href="#quiz/'+p.id+'" class="button secondary">测一测这首诗（5 题）</a><p id="learn-status" role="status"></p></section></div>'+illustration(p,true);
+    '<div class="actions"><button id="learned" '+(progress.read.includes(p.id)?'disabled':'')+'>'+(progress.read.includes(p.id)?'已标记学过':'标记为已学')+
+    '</button><a href="#quiz/'+p.id+'" class="button secondary">测一测这首诗（5 题）</a></div><p id="learn-status" role="status"></p></section>'+illustration(p,true)+'</div></div>';
   const recite = document.querySelector('#recite');
   if (recite) recite.onclick = ()=>{
     const hide = recite.getAttribute('aria-pressed')==='false';

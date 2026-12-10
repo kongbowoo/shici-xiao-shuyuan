@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#173d36">
+<meta name="theme-color" content="#f7f5ee">
 <meta name="description" content="中小学古诗词学习与自测，支持逐句译文、背诵练习和错题回顾。">
 <title>诗词小书院 · 中小学古诗词学习与考核</title>
 <link rel="stylesheet" href="style.css">
@@ -16,13 +16,27 @@
 <main class="wrap" id="main"></main>
 <footer class="wrap">诗词小书院 · 中小学古诗词学习与考核</footer>
 <template id="home">
-<section class="hero">
-<div class="landscape" aria-hidden="true"><i class="sun"></i><i class="ridge one"></i><i class="ridge two"></i><i class="ridge three"></i></div>
-<div class="hero-content"><p class="eyebrow">中小学古诗词学习与考核</p><h1>读一首好诗，<br>看见一幅画。</h1><p>读懂诗意，练习背诵，再用小测验看看自己记住了多少。</p><a class="button gold" href="#library">开始学诗</a><a class="button outline" href="#quiz">进入测验</a></div>
-<div class="feature"><p>今日推荐</p><h2>静夜思</h2><p>唐 · 李白</p><div class="verse">床前明月光<br>疑是地上霜<br>举头望明月<br>低头思故乡</div><a href="#poem/moon">读这首诗</a></div>
+<section class="hero" aria-labelledby="home-title">
+  <div class="hero-content">
+    <p class="eyebrow">中小学古诗词学习与考核</p>
+    <h1 id="home-title">读一首好诗，<br>看见一幅画。</h1>
+    <p class="hero-description">按学段找诗，读懂诗意，再练习背诵和自测。</p>
+    <div class="actions"><a class="button" href="#library">开始学诗</a><a class="button secondary" href="#quiz">进入测验</a></div>
+  </div>
+  <figure class="feature">
+    <img src="art/moon.webp" alt="月光穿过木窗，洒在旅人身前" width="960" height="640" fetchpriority="high">
+    <figcaption><div><h2>静夜思</h2><p>唐 · 李白</p></div><a href="#poem/moon">读这首诗</a></figcaption>
+  </figure>
 </section>
-<nav class="stage-links" aria-label="按学段进入书库"><a class="button secondary" href="#library/primary">小学</a><a class="button secondary" href="#library/junior">初中</a><a class="button secondary" href="#library/senior">高中</a></nav>
-<div class="section-title"><div><h2>看图读诗</h2></div><a href="#library">查看全部</a></div>
+<section class="home-section" aria-labelledby="stage-title">
+  <h2 id="stage-title">按学段学习</h2>
+  <nav class="stage-links" aria-label="按学段进入书库">
+    <a href="#library/primary"><strong>小学</strong><span>一至六年级</span></a>
+    <a href="#library/junior"><strong>初中</strong><span>七至九年级</span></a>
+    <a href="#library/senior"><strong>高中</strong><span>诗、词、曲</span></a>
+  </nav>
+</section>
+<div class="section-title"><h2>看图读诗</h2><a href="#library">查看全部</a></div>
 <div class="grid" id="recommended"></div>
 </template>
 </body></html>
