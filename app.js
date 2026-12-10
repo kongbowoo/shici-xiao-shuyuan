@@ -155,7 +155,17 @@ const illustrations = {
   "bird-stream": {"alt": "《鸟鸣涧》的水墨插画", "caption": "人闲桂花落，夜静春山空。"},
   "army": {"alt": "《从军行》的水墨插画", "caption": "青海长云暗雪山，孤城遥望玉门关。"},
   "autumn-dawn": {"alt": "《秋夜将晓出篱门迎凉有感》的水墨插画", "caption": "三万里河东入海，五千仞岳上摩天。"},
-  "victory": {"alt": "《闻官军收河南河北》的水墨插画", "caption": "剑外忽传收蓟北，初闻涕泪满衣裳。"}
+  "victory": {"alt": "《闻官军收河南河北》的水墨插画", "caption": "剑外忽传收蓟北，初闻涕泪满衣裳。"},
+  "yellow-river-pass": {"alt": "《凉州词（黄河远上白云间）》的水墨插画", "caption": "黄河远上白云间，一片孤城万仞山。"},
+  "yellow-crane": {"alt": "《黄鹤楼送孟浩然之广陵》的水墨插画", "caption": "故人西辞黄鹤楼，烟花三月下扬州。"},
+  "april": {"alt": "《乡村四月》的水墨插画", "caption": "绿遍山原白满川，子规声里雨如烟。"},
+  "river": {"alt": "《宿建德江》的水墨插画", "caption": "移舟泊烟渚，日暮客愁新。"},
+  "lake-storm": {"alt": "《六月二十七日望湖楼醉书》的水墨插画", "caption": "黑云翻墨未遮山，白雨跳珠乱入船。"},
+  "night-road": {"alt": "《西江月·夜行黄沙道中》的水墨插画", "caption": "明月别枝惊鹊，清风半夜鸣蝉。"},
+  "old-friend": {"alt": "《过故人庄》的水墨插画", "caption": "故人具鸡黍，邀我至田家。"},
+  "long-march": {"alt": "《七律·长征》的水墨插画", "caption": "七律·长征"},
+  "spring-day": {"alt": "《春日》的水墨插画", "caption": "胜日寻芳泗水滨，无边光景一时新。"},
+  "return-home": {"alt": "《回乡偶书》的水墨插画", "caption": "少小离家老大回，乡音无改鬓毛衰。"}
 };
 function illustration(p, detail=false) {
   const artId = p.id==='autumn-mountain-senior' ? 'autumn-mountain' : p.id;
