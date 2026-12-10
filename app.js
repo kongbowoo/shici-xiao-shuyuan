@@ -85,7 +85,17 @@ const illustrations = {
   'crossing-lingding': {alt:'零丁洋风浪中，小船上的人背对画面望向远处山影', caption:'山河破碎风飘絮，身世浮沉雨打萍。'},
   'return-garden': {alt:'诗人回到榆柳掩映的草屋，远处村里飘着炊烟', caption:'暧暧远人村，依依墟里烟。'},
   yueyang: {alt:'诗人倚着岳阳楼栏杆，远望洞庭湖上漂着的一叶小船', caption:'吴楚东南坼，乾坤日夜浮。'},
-  'magpie-bridge': {alt:'夜空中的鹊鸟连成一座桥，两个人隔着银河相会', caption:'金风玉露一相逢，便胜却人间无数。'}
+  'magpie-bridge': {alt:'夜空中的鹊鸟连成一座桥，两个人隔着银河相会', caption:'金风玉露一相逢，便胜却人间无数。'},
+  "jiangnan": {"alt": "《江南》的水墨插画", "caption": "江南可采莲，莲叶何田田，"},
+  "painting": {"alt": "《画》的水墨插画", "caption": "远看山有色，近听水无声。"},
+  "farm-two": {"alt": "《悯农（其二）》的水墨插画", "caption": "锄禾日当午，汗滴禾下土。"},
+  "jade-moon": {"alt": "《古朗月行（节选）》的水墨插画", "caption": "小时不识月，呼作白玉盘。"},
+  "wind": {"alt": "《风》的水墨插画", "caption": "解落三秋叶，能开二月花。"},
+  "wanglun": {"alt": "《赠汪伦》的水墨插画", "caption": "李白乘舟将欲行，忽闻岸上踏歌声。"},
+  "hermit": {"alt": "《寻隐者不遇》的水墨插画", "caption": "松下问童子，言师采药去。"},
+  "pond-child": {"alt": "《池上》的水墨插画", "caption": "小娃撑小艇，偷采白莲回。"},
+  "rooster": {"alt": "《画鸡》的水墨插画", "caption": "头上红冠不用裁，满身雪白走将来。"},
+  "fishing-child": {"alt": "《小儿垂钓》的水墨插画", "caption": "蓬头稚子学垂纶，侧坐莓苔草映身。"}
 };
 function illustration(p, detail=false) {
   const artId = p.id==='autumn-mountain-senior' ? 'autumn-mountain' : p.id;
