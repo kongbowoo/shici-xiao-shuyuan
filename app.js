@@ -145,7 +145,17 @@ const illustrations = {
   "jihai": {"alt": "《己亥杂诗》的水墨插画", "caption": "九州生气恃风雷，万马齐喑究可哀。"},
   "maple-bridge": {"alt": "《枫桥夜泊》的水墨插画", "caption": "月落乌啼霜满天，江枫渔火对愁眠。"},
   "changxiangsi": {"alt": "《长相思·山一程》的水墨插画", "caption": "山一程，水一程。"},
-  "fishing-song": {"alt": "《渔歌子》的水墨插画", "caption": "西塞山前白鹭飞，桃花流水鳜鱼肥。"}
+  "fishing-song": {"alt": "《渔歌子》的水墨插画", "caption": "西塞山前白鹭飞，桃花流水鳜鱼肥。"},
+  "reading-pond": {"alt": "《观书有感（其一）》的水墨插画", "caption": "半亩方塘一鉴开，天光云影共徘徊。"},
+  "reading-boat": {"alt": "《观书有感（其二）》的水墨插画", "caption": "昨夜江边春水生，蒙冲巨舰一毛轻。"},
+  "farm-work": {"alt": "《四时田园杂兴（其三十一）》的水墨插画", "caption": "昼出耘田夜绩麻，村庄儿女各当家。"},
+  "ice-child": {"alt": "《稚子弄冰》的水墨插画", "caption": "稚子金盆脱晓冰，彩丝穿取当银钲。"},
+  "village-evening": {"alt": "《村晚》的水墨插画", "caption": "草满池塘水满陂，山衔落日浸寒漪。"},
+  "mother-thread": {"alt": "《游子吟》的水墨插画", "caption": "慈母手中线，游子身上衣。"},
+  "bird-stream": {"alt": "《鸟鸣涧》的水墨插画", "caption": "人闲桂花落，夜静春山空。"},
+  "army": {"alt": "《从军行》的水墨插画", "caption": "青海长云暗雪山，孤城遥望玉门关。"},
+  "autumn-dawn": {"alt": "《秋夜将晓出篱门迎凉有感》的水墨插画", "caption": "三万里河东入海，五千仞岳上摩天。"},
+  "victory": {"alt": "《闻官军收河南河北》的水墨插画", "caption": "剑外忽传收蓟北，初闻涕泪满衣裳。"}
 };
 function illustration(p, detail=false) {
   const artId = p.id==='autumn-mountain-senior' ? 'autumn-mountain' : p.id;
