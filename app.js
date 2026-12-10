@@ -1,0 +1,228 @@
+const originalPoems = [
+  ['goose','咏鹅','唐 · 骆宾王',1,'观察动物','鹅，鹅，鹅|曲项向天歌|白毛浮绿水|红掌拨清波','鹅啊，鹅啊，鹅啊！|弯着脖子朝天空歌唱。|洁白的羽毛浮在碧绿的水面上。|红色的脚掌划动清清的水波。','曲项，弯着脖子。拨，划动。',3,'鹅用什么拨动清波？','红色脚掌|白色羽毛|弯弯脖子'],
+  ['moon','静夜思','唐 · 李白',1,'思念故乡','床前明月光|疑是地上霜|举头望明月|低头思故乡','明亮的月光洒在床前。|我一时以为那是地上的白霜。|抬头看着天上的明月。|低下头，想起了家乡。','疑，好像、以为。举头，抬头。',3,'最后一句写出了诗人怎样的心情？','思念家乡|害怕天黑|盼望下雪'],
+  ['spring','春晓','唐 · 孟浩然',1,'春日景色','春眠不觉晓|处处闻啼鸟|夜来风雨声|花落知多少','春天睡得香，不知不觉天亮了。|到处都听见鸟儿在叫。|想起昨夜听到的风雨声。|不知道花儿落了多少。','晓，天刚亮。闻，听见。',1,'诗人醒来后听见了什么？','鸟叫声|流水声|钟声'],
+  ['tower','登鹳雀楼','唐 · 王之涣',2,'登高望远','白日依山尽|黄河入海流|欲穷千里目|更上一层楼','夕阳沿着山边慢慢落下。|黄河奔流，汇向大海。|想要看到更远的地方。|就再登上一层楼。','穷，尽、到尽头。更，再。',3,'诗人怎样才能看得更远？','再登一层楼|走到河岸边|等到天亮'],
+  ['willow','咏柳','唐 · 贺知章',2,'春日景色','碧玉妆成一树高|万条垂下绿丝绦|不知细叶谁裁出|二月春风似剪刀','高高的柳树仿佛用碧玉装扮而成。|无数条垂下的柳枝像绿色的丝带。|不知道是谁裁出了细细的柳叶。|原来早春的风就像一把剪刀。','丝绦，用丝编成的带子。二月，这里指农历二月。',3,'诗人把春风比作什么？','剪刀|丝带|碧玉'],
+  ['waterfall','望庐山瀑布','唐 · 李白',2,'山水风光','日照香炉生紫烟|遥看瀑布挂前川|飞流直下三千尺|疑是银河落九天','阳光照在香炉峰上，升起紫色的烟霞。|远远望去，瀑布像一条大河悬挂在山前。|水流从极高处飞奔而下。|仿佛是银河从高高的天空落下来。','香炉，指香炉峰。三千尺用夸张写出瀑布之高。',3,'诗人想象瀑布像什么？','从天而落的银河|飘过山头的白云|铺在地上的白霜'],
+  ['maple','山行','唐 · 杜牧',3,'秋日景色','远上寒山石径斜|白云生处有人家|停车坐爱枫林晚|霜叶红于二月花','石头小路斜斜地伸向深秋的山上。|白云升起的地方有人家。|因为喜爱傍晚的枫林，我停下车来。|经霜的枫叶比早春的花还要红。','石径，石头小路。坐，因为。',3,'诗人为什么停车？','喜爱傍晚的枫林|前方的路被堵住|在等白云飘走'],
+  ['lake','望洞庭','唐 · 刘禹锡',3,'山水风光','湖光秋月两相和|潭面无风镜未磨|遥望洞庭山水翠|白银盘里一青螺','秋夜的月光与洞庭湖的水光彼此映衬。|湖面没有风，平静得像未经磨拭的镜子。|远望洞庭湖，山水一片青翠。|湖中的小山像白银盘里放着的一枚青螺。','和，和谐。青螺，此处用来比喻湖中的君山。',3,'“白银盘”比喻什么？','月光下的洞庭湖|湖中的君山|天上的明月'],
+  ['mountain','题西林壁','宋 · 苏轼',4,'观察与思考','横看成岭侧成峰|远近高低各不同|不识庐山真面目|只缘身在此山中','从正面看是山岭，从侧面看是山峰。|从远处、近处、高处、低处看，样子都不同。|看不清庐山的完整样貌。|只因为自己就在这座山中。','题，题写。缘，因为。',3,'诗中说，看不清庐山全貌的原因是什么？','自己就在山中|山里下了大雨|走得不够远'],
+  ['river','宿建德江','唐 · 孟浩然',6,'羁旅思乡','移舟泊烟渚|日暮客愁新|野旷天低树|江清月近人','把小船停在烟雾笼罩的江中小洲旁。|傍晚时，旅人又生出了新的愁绪。|旷野无边，远处的天空仿佛比树还低。|江水清澈，映着的月亮仿佛靠近了人。','宿，过夜。泊，停船。渚，水中的小块陆地。',3,'哪种景象让诗人感到月亮仿佛近在身旁？','清澈江水映着月亮|树林盖住了天空|烟雾围绕着小洲']
+].map(([id,title,by,grade,theme,lines,translation,note,blank,prompt,choices]) =>
+  ({id,title,by,grade,theme,lines:lines.split('|'),translation:translation.split('|'),note,blank,prompt,choices:choices.split('|')}));
+
+const gradeNames = ['一','二','三','四','五','六'];
+function volumeName(grade, term) {
+  return gradeNames[grade-1]+'年级'+term+'册';
+}
+const poems = curriculum.flatMap(([grade,term,entries]) =>
+  entries.trim().split('\n').map(row=>{
+    const [id,title,by,text,summary,note,source] = row.split('|');
+    const original = originalPoems.find(poem=>poem.id===id);
+    if (original) return {...original,grade,term};
+    return {id,title,by,grade,term,lines:text ? text.split('/') : [],summary,note,source};
+  })
+);
+const catalogLink = 'https://www.pep.com.cn/xw/zt/cp/zxxbbgsc/xxsgsc112/202204/t20220406_1976041.html';
+
+const main = document.querySelector('main');
+const storageKey = 'shici-school-v1';
+function restore() {
+  try { return JSON.parse(localStorage.getItem(storageKey)) || {read:[], attempts:[]}; }
+  catch { return {read:[], attempts:[]}; }
+}
+const progress = restore();
+function save() {
+  try { localStorage.setItem(storageKey, JSON.stringify(progress)); }
+  catch { document.querySelector('#storage-note')?.remove(); main.insertAdjacentHTML('afterbegin','<p id="storage-note" role="status">浏览器无法保存记录，本次学习记录将在关闭页面后清除。</p>'); }
+}
+function heading(title, subtitle) {
+  return '<div class="page"><h1 tabindex="-1">'+title+'</h1><p>'+subtitle+'</p></div>';
+}
+function card(p) {
+  const preview = p.lines.length ? p.lines.slice(0,2).join('，')+'。' : '课内近现代诗词';
+  return '<article class="card"><span class="pill">'+volumeName(p.grade,p.term)+'</span><h3>'+p.title+'</h3><p>'+p.by+'</p><p>'+preview+'</p><a href="#poem/'+p.id+'">'+(progress.read.includes(p.id)?'复习这首诗':'学习这首诗')+'</a></article>';
+}
+function rangeFields(withSearch=false) {
+  return '<div class="filters"><label>年级<select id="grade"><option value="">全部年级</option>'+
+    gradeNames.map((name,i)=>'<option value="'+(i+1)+'">'+name+'年级</option>').join('')+
+    '</select></label><label>册次<select id="term"><option value="">上、下册</option><option value="上">上册</option><option value="下">下册</option></select></label>'+
+    (withSearch ? '<label>搜索篇目<input id="search" type="search" placeholder="诗题、作者或诗句" maxlength="80"></label>' : '')+'</div>';
+}
+function selection() {
+  const grade = Number(document.querySelector('#grade').value);
+  const term = document.querySelector('#term').value;
+  const search = document.querySelector('#search')?.value.trim().toLowerCase() || '';
+  return poems.filter(p=>(!grade || p.grade===grade) && (!term || p.term===term) &&
+    (!search || [p.title,p.by,...p.lines].some(text=>text.toLowerCase().includes(search))));
+}
+function library() {
+  main.innerHTML = heading('古诗书库','小学一至六年级 · 12 册 · '+poems.length+' 篇')+
+    rangeFields(true)+'<p id="count" class="muted" role="status"></p><div id="cards"></div>'+
+    '<p class="catalog-note">编排参照人教社统编语文配套篇目，涵盖课文、语文园地和古诗词诵读，并补入两篇近现代课内诗词。教材修订可能调整篇目和册次，请与手头课本对照。<a href="'+catalogLink+'">查看编排参考</a></p>';
+  const update = ()=>{
+    const results = selection();
+    document.querySelector('#count').textContent = '找到 '+results.length+' 篇';
+    const volumes = curriculum.map(([grade,term])=>{
+      const group = results.filter(p=>p.grade===grade && p.term===term);
+      return group.length ? '<section class="book-group"><h2>'+volumeName(grade,term)+' <span class="muted">'+group.length+' 篇</span></h2><div class="grid">'+group.map(card).join('')+'</div></section>' : '';
+    }).join('');
+    document.querySelector('#cards').innerHTML = volumes || '<p>没有找到匹配的篇目，试试换个关键词或调整年级。</p>';
+  };
+  for (const field of ['#grade','#term','#search']) document.querySelector(field).addEventListener('input',update);
+  update();
+}
+function poem(p) {
+  const guide = p.translation
+    ? '<dl>'+p.lines.map((line,i)=>'<dt>'+line+'</dt><dd>'+p.translation[i]+'</dd>').join('')+'</dl>'
+    : '<p>'+p.summary+'</p>';
+  const text = p.source
+    ? '<p>请对照教材或打开阅读来源诵读。</p><a class="button secondary" href="'+p.source+'">打开阅读来源</a>'
+    : '<div class="verse" id="verse">'+p.lines.join('<br>')+'</div><button id="recite" class="secondary" aria-pressed="false">开启挖空背诵</button>';
+  main.innerHTML = '<div class="page"><a href="#library">返回书库</a></div>'+
+    heading(p.title,p.by+' · '+volumeName(p.grade,p.term))+
+    '<div class="reading"><section class="panel poetry"><h2>原诗</h2>'+text+'</section>'+
+    '<section class="panel"><h2>'+(p.translation?'逐句读懂':'读懂诗意')+'</h2>'+
+    '<div id="guide">'+guide+'<p><strong>词语小注</strong>　'+p.note+'</p></div>'+
+    '<button id="learned" '+(progress.read.includes(p.id)?'disabled':'')+'>'+(progress.read.includes(p.id)?'已标记学过':'标记为已学')+
+    '</button><a href="#quiz/'+p.id+'" class="button secondary">测一测这首诗</a><p id="learn-status" role="status"></p></section></div>';
+  const recite = document.querySelector('#recite');
+  if (recite) recite.onclick = ()=>{
+    const hide = recite.getAttribute('aria-pressed')==='false';
+    recite.setAttribute('aria-pressed', String(hide));
+    recite.textContent = hide ? '显示完整原诗' : '开启挖空背诵';
+    document.querySelector('#verse').innerHTML = p.lines.map((line,i)=>hide && i%2===1
+      ? '<span aria-label="待背诵的诗句">'+ '□'.repeat(line.length)+'</span>' : line).join('<br>');
+    document.querySelector('#guide').hidden = hide;
+  };
+  document.querySelector('#learned').onclick = ()=>{
+    progress.read.push(p.id);
+    const button = document.querySelector('#learned');
+    button.textContent='已标记学过';
+    button.disabled=true;
+    document.querySelector('#learn-status').textContent='已更新学习进度。';
+    save();
+  };
+}
+function shuffle(items) {
+  const copy=[...items];
+  for (let i=copy.length-1;i>0;i--) {
+    const j=Math.floor(Math.random()*(i+1));
+    [copy[i],copy[j]]=[copy[j],copy[i]];
+  }
+  return copy;
+}
+function questions(p) {
+  const wrongSummaries = shuffle(poems.filter(other=>other.id!==p.id && other.grade===p.grade && other.summary))
+    .slice(0,2).map(other=>other.summary);
+  const meaning = p.choices
+    ? {id:p.id,prompt:p.prompt,correct:p.choices[0],options:p.choices,why:p.translation.join('')}
+    : {id:p.id,prompt:'哪一项最符合《'+p.title+'》的内容？',correct:p.summary,options:[p.summary,...wrongSummaries],why:p.note};
+  if (!p.lines.length) return [meaning];
+  const blank = p.blank ?? (1+Math.floor(Math.random()*(p.lines.length-1)));
+  const line=p.lines[blank];
+  const distractors = [...new Set(p.lines)].filter(value=>value!==line && value!==p.lines[blank-1]);
+  return [
+    {id:p.id,prompt:'“'+p.lines[blank-1]+'”的下一句是什么？',correct:line,options:[line,...shuffle(distractors).slice(0,2)],why:'原诗：'+p.lines[blank-1]+'，'+line+'。'},
+    meaning
+  ];
+}
+function quizSetup() {
+  main.innerHTML=heading('闯关测验','练习诗句接龙和诗意理解，提交后查看答案与解析。')+
+    '<section class="panel question"><h2>选择考核范围</h2>'+rangeFields()+
+    '<p class="muted">每次抽取最多 3 篇，按所选范围考查诗句接龙与诗意理解。</p><button id="start">开始答题</button></section>';
+  document.querySelector('#start').onclick=()=>{
+    const chosen=selection();
+    begin(shuffle(chosen).slice(0,3).flatMap(questions),'古诗闯关');
+  };
+}
+function begin(items,label) {
+  const queue=shuffle(items);
+  const wrong=[];
+  let index=0;
+  function next() {
+    if(index===queue.length) {
+      const score=queue.length-wrong.length;
+      progress.attempts.unshift({label,score,total:queue.length,wrong,date:new Date().toISOString()});
+      progress.attempts=progress.attempts.slice(0,30);
+      main.innerHTML=heading('测验完成','本次答对 '+score+' / '+queue.length+' 题。')+
+        '<section class="panel question"><h2>答题回顾</h2>'+review(wrong)+'<a class="button" href="#progress">查看学习记录</a>'+
+        '<button class="secondary" id="retry">重新选题</button></section>';
+      document.querySelector('#retry').onclick=()=>{
+        if(location.hash==='#quiz') quizSetup(); else location.hash='#quiz';
+        focusTitle();
+      };
+      save();
+      focusTitle();
+      return;
+    }
+    const q=queue[index];
+    const p=poems.find(item=>item.id===q.id);
+    const options=shuffle(q.options);
+    main.innerHTML=heading(label,'第 '+(index+1)+' / '+queue.length+' 题 · '+p.title)+
+      '<section class="panel question"><h2 id="prompt">'+q.prompt+'</h2><div aria-labelledby="prompt" role="group">'+options.map((value,i)=>'<button class="choice" aria-pressed="false" data-choice="'+i+'">'+value+'</button>').join('')+
+      '</div><p id="feedback" class="feedback" role="status" hidden></p><button id="check" disabled>提交答案</button><button id="next" hidden>'+(index+1===queue.length?'查看成绩':'下一题')+'</button></section>';
+    let selected=null;
+    const check=document.querySelector('#check');
+    const buttons=[...document.querySelectorAll('.choice')];
+    buttons.forEach((button,i)=>button.onclick=()=>{
+      selected=options[i];
+      buttons.forEach((choice,j)=>choice.setAttribute('aria-pressed',String(i===j)));
+      check.disabled=false;
+    });
+    check.onclick=()=>{
+      const correct=selected===q.correct;
+      if(!correct) wrong.push({...q,selected});
+      const feedback=document.querySelector('#feedback');
+      feedback.textContent=(correct?'回答正确。':'正确答案是“'+q.correct+'”。')+q.why;
+      feedback.hidden=false;
+      buttons.forEach(button=>button.disabled=true);
+      check.hidden=true;
+      document.querySelector('#next').hidden=false;
+      document.querySelector('#next').focus();
+    };
+    document.querySelector('#next').onclick=()=>{index++;next();};
+    focusTitle();
+  }
+  next();
+}
+function review(wrong) {
+  if(!wrong.length) return '<p>全部答对。</p>';
+  return '<ol class="history">'+wrong.map(q=>{
+    const p=poems.find(item=>item.id===q.id);
+    return '<li><strong>'+q.prompt+'</strong><br>你的答案：'+q.selected+'<br>正确答案：'+q.correct+'<br>'+q.why+'<br><a href="#poem/'+p.id+'">复习《'+p.title+'》</a></li>';
+  }).join('')+'</ol>';
+}
+function records() {
+  main.innerHTML=heading('学习记录','本浏览器已学 '+progress.read.length+' / '+poems.length+' 首。学习进度与最近 30 次测验成绩保存在当前浏览器。')+
+    '<section class="panel"><h2>测验与错题</h2>'+
+    (progress.attempts.length?progress.attempts.map(a=>'<details><summary>'+new Date(a.date).toLocaleString('zh-CN')+' · '+a.label+' · '+a.score+' / '+a.total+'</summary>'+review(a.wrong)+'</details>').join(''):
+    '<p>完成一次测验后，就能在这里查看成绩与错题。</p><a class="button" href="#quiz">去做测验</a>')+'</section>';
+}
+function focusTitle() {
+  const heading=main.querySelector('h1');
+  heading.setAttribute('tabindex','-1');
+  heading.focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+function render() {
+  const [view,id]=(location.hash.slice(1)||'home').split('/');
+  const p=poems.find(item=>item.id===id);
+  document.querySelectorAll('nav a').forEach(a=>{
+    if(a.hash==='#'+(view==='poem'?'library':view)) a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  });
+  if(view==='library') library();
+  else if(view==='poem' && p) poem(p);
+  else if(view==='quiz' && p) begin(questions(p),p.title+' · 随堂测验');
+  else if(view==='quiz') quizSetup();
+  else if(view==='progress') records();
+  else {
+    main.replaceChildren(document.querySelector('#home').content.cloneNode(true));
+    document.querySelector('#recommended').innerHTML=['spring','tower','lake'].map(key=>card(poems.find(item=>item.id===key))).join('');
+  }
+  if(location.hash) focusTitle();
+}
+window.addEventListener('hashchange',render);
+render();

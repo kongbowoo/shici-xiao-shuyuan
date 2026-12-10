@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173d36">
+<meta name="description" content="小学生古诗词学习与自测，支持逐句译文、背诵练习和错题回顾。">
+<title>诗词小书院 · 小学生古诗词学习与考核</title>
+<link rel="stylesheet" href="style.css">
+<script src="curriculum.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="#home"><span class="seal" aria-hidden="true">诗</span>诗词小书院</a><nav aria-label="主导航"><a href="#home">首页</a><a href="#library">古诗书库</a><a href="#quiz">闯关测验</a><a href="#progress">学习记录</a></nav></div></header>
+<main class="wrap" id="main"></main>
+<footer class="wrap">诗词小书院 · 小学生古诗词学习与考核</footer>
+<template id="home">
+<section class="hero">
+<div class="landscape" aria-hidden="true"><i class="sun"></i><i class="ridge one"></i><i class="ridge two"></i><i class="ridge three"></i></div>
+<div class="hero-content"><p class="eyebrow">小学生古诗词学习与考核</p><h1>读一首好诗，<br>看见一幅画。</h1><p>读懂诗意，练习背诵，再用小测验看看自己记住了多少。</p><a class="button gold" href="#library">开始学诗</a><a class="button outline" href="#quiz">进入测验</a></div>
+<div class="feature"><p>今日推荐</p><h2>静夜思</h2><p>唐 · 李白</p><div class="verse">床前明月光<br>疑是地上霜<br>举头望明月<br>低头思故乡</div><a href="#poem/moon">读这首诗</a></div>
+</section>
+<div class="section-title"><div><p class="eyebrow">从熟悉的诗开始</p><h2>推荐篇目</h2></div><a href="#library">查看全部</a></div>
+<div class="grid" id="recommended"></div>
+</template>
+</body></html>
