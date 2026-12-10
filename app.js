@@ -55,12 +55,33 @@ const illustrations = {
   'small-pond': {alt:'一只蜻蜓立在初出水面的尖尖荷叶上', caption:'小荷才露尖尖角，早有蜻蜓立上头。'},
   jianjia: {alt:'秋水岸边的芦苇沾着白露，薄雾笼罩对岸', caption:'蒹葭苍苍，白露为霜。'},
   'spring-river-moon': {alt:'明月从春江与海相接的远处升起，江面泛着月光', caption:'春江潮水连海平，海上明月共潮生。'},
-  'red-cliff': {alt:'夕阳下的赤壁江岸，白浪撞向峭壁，远处一叶舟', caption:'乱石穿空，惊涛拍岸，卷起千堆雪。'}
+  'red-cliff': {alt:'夕阳下的赤壁江岸，白浪撞向峭壁，远处一叶舟', caption:'乱石穿空，惊涛拍岸，卷起千堆雪。'},
+  goose: {alt:'白鹅拨动清水，其中一只伸长脖子仰天鸣叫', caption:'白毛浮绿水，红掌拨清波。'},
+  spring: {alt:'春日清晨，两只鸟站在雨后的枝头，花瓣落了一地', caption:'夜来风雨声，花落知多少。'},
+  'river-snow': {alt:'雪山之间，一位戴斗笠的渔翁坐在小船上独钓', caption:'孤舟蓑笠翁，独钓寒江雪。'},
+  maple: {alt:'霜红的枫叶掩映一条盘山石径，远处云间有人家', caption:'停车坐爱枫林晚，霜叶红于二月花。'},
+  beigu: {alt:'初升的太阳照亮宽阔的江面，一叶帆船驶过，远处有飞雁', caption:'潮平两岸阔，风正一帆悬。'},
+  'frontier-envoy': {alt:'边塞长河映着圆圆的落日，远处有一道直直升起的孤烟', caption:'大漠孤烟直，长河落日圆。'},
+  'shanxi-village': {alt:'山间曲折的小路通往被绿柳和花枝环绕的村落', caption:'山重水复疑无路，柳暗花明又一村。'},
+  ascending: {alt:'登高者站在石崖边，落叶飘下，长江滚滚而来', caption:'无边落木萧萧下，不尽长江滚滚来。'},
+  'yu-beauty': {alt:'月夜楼台上，一个人远望向东流去的春江', caption:'问君能有几多愁？恰似一江春水向东流。'},
+  'slow-song': {alt:'暮色里细雨打在梧桐上，窗边的女子望向雨中，身旁是低垂的黄花', caption:'梧桐更兼细雨，到黄昏、点点滴滴。'},
+  willow: {alt:'春水边垂柳初绿，细长柳枝像丝带一样低垂', caption:'碧玉妆成一树高，万条垂下绿丝绦。'},
+  waterfall: {alt:'庐山瀑布从紫色山雾间飞流而下，如一道白练', caption:'飞流直下三千尺，疑是银河落九天。'},
+  lake: {alt:'月下洞庭湖平静如盘，青翠小岛静卧在湖面', caption:'遥望洞庭山水翠，白银盘里一青螺。'},
+  'dusk-river': {alt:'斜阳染红半边江水，岸上草叶凝露，暮空有一弯新月', caption:'一道残阳铺水中，半江瑟瑟半江红。'},
+  taishan: {alt:'层云环绕泰山，群鸟飞向高耸的山峰', caption:'荡胸生曾云，决眦入归鸟。'},
+  qiantang: {alt:'初春西湖边花草刚长，燕子在水边衔泥，黄莺立在枝头', caption:'几处早莺争暖树，谁家新燕啄春泥。'},
+  'autumn-thought': {alt:'黄昏古道上一人牵着瘦马，枯藤老树外有小桥与人家', caption:'枯藤老树昏鸦，小桥流水人家。'},
+  'short-song': {alt:'明月与疏星下，诗人执酒杯远望飞过树梢的乌鹊', caption:'月明星稀，乌鹊南飞。'},
+  'autumn-mountain': {alt:'月光照进雨后的松林，清泉从石上流过，荷叶间有小船', caption:'明月松间照，清泉石上流。'},
+  lantern: {alt:'元宵街上灯火热闹，稍远处灯火渐疏，独立一人', caption:'蓦然回首，那人却在，灯火阑珊处。'}
 };
 function illustration(p, detail=false) {
-  const art = illustrations[p.id];
+  const artId = p.id==='autumn-mountain-senior' ? 'autumn-mountain' : p.id;
+  const art = illustrations[artId];
   if (!art) return '';
-  const image = '<img src="art/'+p.id+'.webp" alt="'+art.alt+'" width="960" height="640" loading="lazy" decoding="async">';
+  const image = '<img src="art/'+artId+'.webp" alt="'+art.alt+'" width="960" height="640" loading="lazy" decoding="async">';
   return detail ? '<figure class="poem-art">'+image+'<figcaption>'+art.caption+'</figcaption></figure>' : image;
 }
 function card(p) {
