@@ -86,7 +86,7 @@ function poem(p) {
     '<section class="panel"><h2>'+(p.translation?'逐句读懂':'读懂诗意')+'</h2>'+
     '<div id="guide">'+guide+'<p><strong>词语小注</strong>　'+p.note+'</p></div>'+
     '<button id="learned" '+(progress.read.includes(p.id)?'disabled':'')+'>'+(progress.read.includes(p.id)?'已标记学过':'标记为已学')+
-    '</button><a href="#quiz/'+p.id+'" class="button secondary">测一测这首诗</a><p id="learn-status" role="status"></p></section></div>';
+    '</button><a href="#quiz/'+p.id+'" class="button secondary">测一测这首诗（5 题）</a><p id="learn-status" role="status"></p></section></div>';
   const recite = document.querySelector('#recite');
   if (recite) recite.onclick = ()=>{
     const hide = recite.getAttribute('aria-pressed')==='false';
@@ -128,6 +128,49 @@ function questions(p) {
     meaning
   ];
 }
+const modernPractice = {
+  'plum-ode': [
+    ['这首词借哪种花来表达坚韧和乐观？','梅花','荷花','桂花','冰雪里开放的梅花报来春讯。'],
+    ['词中花儿最初在怎样的环境中开放？','寒冷的冰雪中','炎热的夏日里','温暖的秋阳下','词中用寒冷的冰雪衬托梅花的坚韧。'],
+    ['“烂漫”在这首词中形容什么？','山花开得鲜明繁盛','雪花落得又密又急','山路走起来很平坦','“烂漫”在这里描写春天百花盛开的样子。']
+  ],
+  'long-march': [
+    ['按体裁来看，这首作品属于哪一种？','七言律诗','五言绝句','宋词','题目中的“七律”是七言律诗的简称。'],
+    ['“逶迤”形容怎样的样子？','弯弯曲曲地延伸','笔直地通向远方','平坦得没有起伏','“逶迤”写出了山岭曲折绵延的样子。'],
+    ['诗歌主要写出了长征将士怎样的精神？','面对艰险仍保持乐观','遇见困难便停下脚步','一路上只顾欣赏风景','诗歌用翻山渡河等经历写出了将士不畏艰险的精神。']
+  ]
+};
+function practiceQuestions(p) {
+  const core = questions(p);
+  const peers = poems.filter(other=>other.grade===p.grade && other.id!==p.id);
+  const author = p.by.split(' · ').at(-1);
+  const comparableAuthors = peers.map(other=>other.by.split(' · ')).filter(parts=>parts.length===2).map(parts=>parts[1]);
+  const authorOptions = [...new Set(comparableAuthors)].filter(name=>name!==author);
+  const authorQuestion = {
+    id:p.id,
+    prompt:'《'+p.title+'》的作者或作品出处是哪一项？',
+    correct:author,
+    options:[author,...shuffle(authorOptions).slice(0,2)],
+    why:'本篇署名或出处为“'+p.by+'”。'
+  };
+  if (p.source) {
+    const extras = modernPractice[p.id].map(([prompt,correct,wrongA,wrongB,why])=>({
+      id:p.id,prompt,correct,options:[correct,wrongA,wrongB],why
+    }));
+    return [...core,authorQuestion,...extras];
+  }
+  const first = p.lines[0];
+  const last = p.lines.at(-1);
+  const nearbyLines = [...new Set(peers.flatMap(other=>other.lines))].filter(line=>!p.lines.includes(line));
+  return [
+    ...core,
+    authorQuestion,
+    {id:p.id,prompt:'《'+p.title+'》的开头一句是什么？',correct:first,
+      options:[first,...shuffle(p.lines.slice(1)).slice(0,2)],why:'原诗从“'+first+'”写起。'},
+    {id:p.id,prompt:'下面哪一句出自《'+p.title+'》？',correct:last,
+      options:[last,...shuffle(nearbyLines).slice(0,2)],why:'“'+last+'”是本篇最后一句。'}
+  ];
+}
 function quizSetup() {
   main.innerHTML=heading('闯关测验','练习诗句接龙和诗意理解，提交后查看答案与解析。')+
     '<section class="panel question"><h2>选择考核范围</h2>'+rangeFields()+
@@ -137,7 +180,7 @@ function quizSetup() {
     begin(shuffle(chosen).slice(0,3).flatMap(questions),'古诗闯关');
   };
 }
-function begin(items,label) {
+function begin(items,label,retry) {
   const queue=shuffle(items);
   const wrong=[];
   let index=0;
@@ -148,9 +191,10 @@ function begin(items,label) {
       progress.attempts=progress.attempts.slice(0,30);
       main.innerHTML=heading('测验完成','本次答对 '+score+' / '+queue.length+' 题。')+
         '<section class="panel question"><h2>答题回顾</h2>'+review(wrong)+'<a class="button" href="#progress">查看学习记录</a>'+
-        '<button class="secondary" id="retry">重新选题</button></section>';
+        '<button class="secondary" id="retry">'+(retry?'再测一次':'重新选题')+'</button></section>';
       document.querySelector('#retry').onclick=()=>{
-        if(location.hash==='#quiz') quizSetup(); else location.hash='#quiz';
+        if(retry) retry();
+        else if(location.hash==='#quiz') quizSetup();
         focusTitle();
       };
       save();
@@ -215,7 +259,10 @@ function render() {
   });
   if(view==='library') library();
   else if(view==='poem' && p) poem(p);
-  else if(view==='quiz' && p) begin(questions(p),p.title+' · 随堂测验');
+  else if(view==='quiz' && p) {
+    const start = ()=>begin(practiceQuestions(p),p.title+' · 随堂测验',start);
+    start();
+  }
   else if(view==='quiz') quizSetup();
   else if(view==='progress') records();
   else {
