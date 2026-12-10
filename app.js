@@ -125,7 +125,17 @@ const illustrations = {
   "snow-plum": {"alt": "《雪梅》的水墨插画", "caption": "梅雪争春未肯降，骚人阁笔费评章。"},
   "change": {"alt": "《嫦娥》的水墨插画", "caption": "云母屏风烛影深，长河渐落晓星沉。"},
   "frontier": {"alt": "《出塞》的水墨插画", "caption": "秦时明月汉时关，万里长征人未还。"},
-  "wine": {"alt": "《凉州词（葡萄美酒夜光杯）》的水墨插画", "caption": "葡萄美酒夜光杯，欲饮琵琶马上催。"}
+  "wine": {"alt": "《凉州词（葡萄美酒夜光杯）》的水墨插画", "caption": "葡萄美酒夜光杯，欲饮琵琶马上催。"},
+  "summer-hero": {"alt": "《夏日绝句》的水墨插画", "caption": "生当作人杰，死亦为鬼雄。"},
+  "dongda": {"alt": "《别董大》的水墨插画", "caption": "千里黄云白日曛，北风吹雁雪纷纷。"},
+  "farm-plum": {"alt": "《四时田园杂兴（其二十五）》的水墨插画", "caption": "梅子金黄杏子肥，麦花雪白菜花稀。"},
+  "inn": {"alt": "《宿新市徐公店》的水墨插画", "caption": "篱落疏疏一径深，树头新绿未成阴。"},
+  "village-family": {"alt": "《清平乐·村居》的水墨插画", "caption": "茅檐低小，溪上青青草。"},
+  "flowers-river": {"alt": "《江畔独步寻花》的水墨插画", "caption": "黄师塔前江水东，春光懒困倚微风。"},
+  "plum-ode": {"alt": "《卜算子·咏梅》的水墨插画", "caption": "卜算子·咏梅"},
+  "bee": {"alt": "《蜂》的水墨插画", "caption": "不论平地与山尖，无限风光尽被占。"},
+  "jingting": {"alt": "《独坐敬亭山》的水墨插画", "caption": "众鸟高飞尽，孤云独去闲。"},
+  "xinjian": {"alt": "《芙蓉楼送辛渐》的水墨插画", "caption": "寒雨连江夜入吴，平明送客楚山孤。"}
 };
 function illustration(p, detail=false) {
   const artId = p.id==='autumn-mountain-senior' ? 'autumn-mountain' : p.id;
