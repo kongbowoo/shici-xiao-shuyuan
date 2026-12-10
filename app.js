@@ -185,7 +185,17 @@ const illustrations = {
   "bao": {"alt": "《卜算子·送鲍浩然之浙东》的水墨插画", "caption": "水是眼波横，山是眉峰聚。"},
   "huanxisha": {"alt": "《浣溪沙（山下兰芽短浸溪）》的水墨插画", "caption": "山下兰芽短浸溪，松间沙路净无泥，"},
   "spring-return": {"alt": "《清平乐·春归何处》的水墨插画", "caption": "春归何处？寂寞无行路。"},
-  "wang-changling": {"alt": "《闻王昌龄左迁龙标遥有此寄》的水墨插画", "caption": "杨花落尽子规啼，闻道龙标过五溪。"}
+  "wang-changling": {"alt": "《闻王昌龄左迁龙标遥有此寄》的水墨插画", "caption": "杨花落尽子规啼，闻道龙标过五溪。"},
+  "rain-night": {"alt": "《夜雨寄北》的水墨插画", "caption": "君问归期未有期，巴山夜雨涨秋池。"},
+  "bamboo-house": {"alt": "《竹里馆》的水墨插画", "caption": "独坐幽篁里，弹琴复长啸。"},
+  "youzhou": {"alt": "《登幽州台歌》的水墨插画", "caption": "前不见古人，后不见来者。"},
+  "flying-peak": {"alt": "《登飞来峰》的水墨插画", "caption": "飞来山上千寻塔，闻说鸡鸣见日升。"},
+  "yellow-crane-junior": {"alt": "《黄鹤楼》的水墨插画", "caption": "昔人已乘黄鹤去，此地空余黄鹤楼。"},
+  "dinner-hedge": {"alt": "《饮酒（其五）》的水墨插画", "caption": "结庐在人境，而无车马喧。"},
+  "du-shao": {"alt": "《送杜少府之任蜀州》的水墨插画", "caption": "城阙辅三秦，风烟望五津。"},
+  "dongting-premier": {"alt": "《望洞庭湖赠张丞相》的水墨插画", "caption": "八月湖水平，涵虚混太清。"},
+  "charcoal": {"alt": "《卖炭翁》的水墨插画", "caption": "卖炭翁，伐薪烧炭南山中。"},
+  "hard-road": {"alt": "《行路难（其一）》的水墨插画", "caption": "金樽清酒斗十千，玉盘珍羞直万钱。"}
 };
 function illustration(p, detail=false) {
   const artId = p.id==='autumn-mountain-senior' ? 'autumn-mountain' : p.id;
