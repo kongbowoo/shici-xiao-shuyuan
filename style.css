@@ -185,3 +185,6 @@ footer { margin-top: 48px; padding: 20px 0 28px; border-top: 1px solid var(--bor
   .grid { grid-template-columns: 1fr; }
   .page { margin-top: 25px; }
 }
+.preface { max-width: 30em; margin: 8px auto 14px; text-align: left; }
+.preface summary { min-height: 44px; padding: 9px 0; color: var(--green); }
+.preface p { margin: 4px 0 10px; }

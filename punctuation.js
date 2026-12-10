@@ -1,6 +1,6 @@
 // Entries are one-based clause numbers. Regular verse usually ends each couplet with a full stop.
 const punctuation = {
-  goose: {exclaim:[1]}, spring: {question:[4]},
+  spring: {question:[4]},
   jiangnan: {period:[3,7]}, chile: {period:[2,4,7]},
   'jiangnan-memory': {period:[2],question:[5]}, 'village-family': {question:[4]},
   'fishing-song': {period:[2,5]}, 'mother-thread': {question:[6]},
@@ -22,8 +22,8 @@ const punctuation = {
   'quiet-girl': {period:[2,4,6,8,10,12]},
   'no-robes': {period:[2,5,7,10,12,15],question:[1,6,11]},
   'lotus-across': {question:[3]}, 'short-song': {question:[2,7,18,28]},
-  'bao-road': {question:[4,7]}, 'spring-river-moon': {question:[4,11,12,19,20]},
-  'wine-invitation': {period:[2,4,6,8,10,14,16,18,20,22,24,28],exclaim:[13]},
+  'bao-road': {question:[4,7]}, 'spring-river-moon': {question:[11,12,19,20]},
+  'wine-invitation': {period:[2,4,6,8,10,14,16,18,20,22,24,28],pause:[25]},
   'shu-minister': {question:[1]},
   'yu-beauty': {question:[1,2,7]},
   haichao: {period:[3,6,9,12,15,18,21,23]},
@@ -40,7 +40,6 @@ const punctuation = {
   trumpet: {period:[3,5,7],question:[8],exclaim:[11]},
   'full-moon': {question:[4]}, 'return-home': {question:[4]},
   'flowers-river': {question:[4]}, bee: {question:[4]}, 'reading-pond': {question:[3]},
-  'yellow-river-pass': {question:[3]},
   guazhou: {question:[4]}
 };
 
@@ -49,6 +48,7 @@ function verseMark(poem, index) {
   const number = index+1;
   if (marks?.question?.includes(number)) return '？';
   if (marks?.exclaim?.includes(number)) return '！';
+  if (marks?.pause?.includes(number)) return '、';
   if (marks?.semicolon?.includes(number)) return '；';
   if (marks?.period) return marks.period.includes(number) ? '。' : '，';
   return number%2===0 || number===poem.lines.length ? '。' : '，';

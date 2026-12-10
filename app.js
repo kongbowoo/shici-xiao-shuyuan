@@ -273,13 +273,20 @@ function verseText(p, hide=false) {
     return content+verseMark(p,i);
   }).join('<br>');
 }
+// Keep authors' prefaces separate from the verses used in recitation and quiz answers.
+const prefaces = {
+  'moon-festival':'丙辰中秋，欢饮达旦，大醉，作此篇，兼怀子由。',
+  huanxisha:'游蕲水清泉寺，寺临兰溪，溪水西流。',
+  'yangzhou-slow':'淳熙丙申至日，予过维扬。夜雪初霁，荠麦弥望。入其城，则四顾萧条，寒水自碧。暮色渐起，戍角悲吟。予怀怆然，感慨今昔，因自度此曲。千岩老人以为有黍离之悲也。'
+};
 function poem(p) {
   const guide = p.translation
     ? '<dl>'+p.lines.map((line,i)=>'<dt>'+line+verseMark(p,i)+'</dt><dd>'+p.translation[i]+'</dd>').join('')+'</dl>'
     : '<p>'+p.summary+'</p>';
   const text = p.source
     ? '<p>请对照教材或打开阅读来源诵读。</p><a class="button secondary" href="'+p.source+'">打开阅读来源</a>'
-    : '<div class="verse" id="verse">'+verseText(p)+'</div><button id="recite" class="secondary" aria-pressed="false">开启挖空背诵</button>';
+    : (prefaces[p.id] ? '<details class="preface"><summary>小序</summary><p>'+prefaces[p.id]+'</p></details>' : '')+
+      '<div class="verse" id="verse">'+verseText(p)+'</div><button id="recite" class="secondary" aria-pressed="false">开启挖空背诵</button>';
   main.innerHTML = '<div class="breadcrumb"><a href="#library/'+stageOf(p.grade)+'">返回'+stages[stageOf(p.grade)]+'书库</a></div>'+
     heading(p.title,p.by+' · '+volumeName(p.grade,p.term))+
     '<div class="reading"><section class="panel poetry"><h2>原诗</h2>'+text+'</section>'+
