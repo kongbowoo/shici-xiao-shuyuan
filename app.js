@@ -115,7 +115,17 @@ const illustrations = {
   "sanqu": {"alt": "《三衢道中》的水墨插画", "caption": "梅子黄时日日晴，小溪泛尽却山行。"},
   "jiangnan-memory": {"alt": "《忆江南》的水墨插画", "caption": "江南好，风景旧曾谙。"},
   "new-year": {"alt": "《元日》的水墨插画", "caption": "爆竹声中一岁除，春风送暖入屠苏。"},
-  "qingming": {"alt": "《清明》的水墨插画", "caption": "清明时节雨纷纷，路上行人欲断魂。"}
+  "qingming": {"alt": "《清明》的水墨插画", "caption": "清明时节雨纷纷，路上行人欲断魂。"},
+  "double-nine": {"alt": "《九月九日忆山东兄弟》的水墨插画", "caption": "独在异乡为异客，每逢佳节倍思亲。"},
+  "chuzhou": {"alt": "《滁州西涧》的水墨插画", "caption": "独怜幽草涧边生，上有黄鹂深树鸣。"},
+  "dalin": {"alt": "《大林寺桃花》的水墨插画", "caption": "人间四月芳菲尽，山寺桃花始盛开。"},
+  "tide": {"alt": "《浪淘沙（其七）》的水墨插画", "caption": "八月涛声吼地来，头高数丈触山回。"},
+  "deer": {"alt": "《鹿柴》的水墨插画", "caption": "空山不见人，但闻人语响。"},
+  "mountain": {"alt": "《题西林壁》的水墨插画", "caption": "横看成岭侧成峰，远近高低各不同。"},
+  "snow-plum": {"alt": "《雪梅》的水墨插画", "caption": "梅雪争春未肯降，骚人阁笔费评章。"},
+  "change": {"alt": "《嫦娥》的水墨插画", "caption": "云母屏风烛影深，长河渐落晓星沉。"},
+  "frontier": {"alt": "《出塞》的水墨插画", "caption": "秦时明月汉时关，万里长征人未还。"},
+  "wine": {"alt": "《凉州词（葡萄美酒夜光杯）》的水墨插画", "caption": "葡萄美酒夜光杯，欲饮琵琶马上催。"}
 };
 function illustration(p, detail=false) {
   const artId = p.id==='autumn-mountain-senior' ? 'autumn-mountain' : p.id;
