@@ -75,7 +75,17 @@ const illustrations = {
   'autumn-thought': {alt:'黄昏古道上一人牵着瘦马，枯藤老树外有小桥与人家', caption:'枯藤老树昏鸦，小桥流水人家。'},
   'short-song': {alt:'明月与疏星下，诗人执酒杯远望飞过树梢的乌鹊', caption:'月明星稀，乌鹊南飞。'},
   'autumn-mountain': {alt:'月光照进雨后的松林，清泉从石上流过，荷叶间有小船', caption:'明月松间照，清泉石上流。'},
-  lantern: {alt:'元宵街上灯火热闹，稍远处灯火渐疏，独立一人', caption:'蓦然回首，那人却在，灯火阑珊处。'}
+  lantern: {alt:'元宵街上灯火热闹，稍远处灯火渐疏，独立一人', caption:'蓦然回首，那人却在，灯火阑珊处。'},
+  tower: {alt:'旅人在楼上远望，夕阳贴着山脊，黄河向远方流去', caption:'白日依山尽，黄河入海流。'},
+  plum: {alt:'旧墙角有几枝白梅，在寒冷的冬日开花', caption:'墙角数枝梅，凌寒独自开。'},
+  'village-kite': {alt:'春日的杨柳堤边，两个孩子迎着风放纸鸢', caption:'儿童散学归来早，忙趁东风放纸鸢。'},
+  'spring-rain': {alt:'春夜落着细雨，小路暗下去，江上的船灯仍亮着', caption:'野径云俱黑，江船火独明。'},
+  guanju: {alt:'河中小洲上有一对水鸟，近处漂着一片片荇菜', caption:'关关雎鸠，在河之洲。'},
+  'spring-view': {alt:'诗人站在长安城头，眼前草木深密，春花旁有鸟惊飞', caption:'国破山河在，城春草木深。'},
+  'crossing-lingding': {alt:'零丁洋风浪中，小船上的人背对画面望向远处山影', caption:'山河破碎风飘絮，身世浮沉雨打萍。'},
+  'return-garden': {alt:'诗人回到榆柳掩映的草屋，远处村里飘着炊烟', caption:'暧暧远人村，依依墟里烟。'},
+  yueyang: {alt:'诗人倚着岳阳楼栏杆，远望洞庭湖上漂着的一叶小船', caption:'吴楚东南坼，乾坤日夜浮。'},
+  'magpie-bridge': {alt:'夜空中的鹊鸟连成一座桥，两个人隔着银河相会', caption:'金风玉露一相逢，便胜却人间无数。'}
 };
 function illustration(p, detail=false) {
   const artId = p.id==='autumn-mountain-senior' ? 'autumn-mountain' : p.id;
