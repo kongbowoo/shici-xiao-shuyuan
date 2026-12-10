@@ -195,7 +195,17 @@ const illustrations = {
   "du-shao": {"alt": "《送杜少府之任蜀州》的水墨插画", "caption": "城阙辅三秦，风烟望五津。"},
   "dongting-premier": {"alt": "《望洞庭湖赠张丞相》的水墨插画", "caption": "八月湖水平，涵虚混太清。"},
   "charcoal": {"alt": "《卖炭翁》的水墨插画", "caption": "卖炭翁，伐薪烧炭南山中。"},
-  "hard-road": {"alt": "《行路难（其一）》的水墨插画", "caption": "金樽清酒斗十千，玉盘珍羞直万钱。"}
+  "hard-road": {"alt": "《行路难（其一）》的水墨插画", "caption": "金樽清酒斗十千，玉盘珍羞直万钱。"},
+  "yangzhou-reunion": {"alt": "《酬乐天扬州初逢席上见赠》的水墨插画", "caption": "巴山楚水凄凉地，二十三年弃置身。"},
+  "moon-festival": {"alt": "《水调歌头·明月几时有》的水墨插画", "caption": "明月几时有？把酒问青天。"},
+  "homesick-moon": {"alt": "《月夜忆舍弟》的水墨插画", "caption": "戍鼓断人行，边秋一雁声。"},
+  "untitled": {"alt": "《无题（相见时难别亦难）》的水墨插画", "caption": "相见时难别亦难，东风无力百花残。"},
+  "border-autumn": {"alt": "《渔家傲·秋思》的水墨插画", "caption": "塞下秋来风景异，衡阳雁去无留意。"},
+  "michigan-hunt": {"alt": "《江城子·密州出猎》的水墨插画", "caption": "老夫聊发少年狂，左牵黄，"},
+  "battle-dream": {"alt": "《破阵子·为陈同甫赋壮词以寄之》的水墨插画", "caption": "醉里挑灯看剑，梦回吹角连营。"},
+  "tongguan": {"alt": "《山坡羊·潼关怀古》的水墨插画", "caption": "峰峦如聚，波涛如怒，"},
+  "quiet-girl": {"alt": "《静女》的水墨插画", "caption": "静女其姝，俟我于城隅。"},
+  "no-robes": {"alt": "《无衣》的水墨插画", "caption": "岂曰无衣？与子同袍。"}
 };
 function illustration(p, detail=false) {
   const artId = p.id==='autumn-mountain-senior' ? 'autumn-mountain' : p.id;
