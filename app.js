@@ -95,7 +95,17 @@ const illustrations = {
   "hermit": {"alt": "《寻隐者不遇》的水墨插画", "caption": "松下问童子，言师采药去。"},
   "pond-child": {"alt": "《池上》的水墨插画", "caption": "小娃撑小艇，偷采白莲回。"},
   "rooster": {"alt": "《画鸡》的水墨插画", "caption": "头上红冠不用裁，满身雪白走将来。"},
-  "fishing-child": {"alt": "《小儿垂钓》的水墨插画", "caption": "蓬头稚子学垂纶，侧坐莓苔草映身。"}
+  "fishing-child": {"alt": "《小儿垂钓》的水墨插画", "caption": "蓬头稚子学垂纶，侧坐莓苔草映身。"},
+  "night-temple": {"alt": "《夜宿山寺》的水墨插画", "caption": "危楼高百尺，手可摘星辰。"},
+  "chile": {"alt": "《敕勒歌》的水墨插画", "caption": "敕勒川，阴山下。"},
+  "grass": {"alt": "《赋得古原草送别（节选）》的水墨插画", "caption": "离离原上草，一岁一枯荣。"},
+  "lotus-june": {"alt": "《晓出净慈寺送林子方》的水墨插画", "caption": "毕竟西湖六月中，风光不与四时同。"},
+  "oriole": {"alt": "《绝句（两个黄鹂鸣翠柳）》的水墨插画", "caption": "两个黄鹂鸣翠柳，一行白鹭上青天。"},
+  "farm-one": {"alt": "《悯农（其一）》的水墨插画", "caption": "春种一粒粟，秋收万颗子。"},
+  "boat-lamp": {"alt": "《舟夜书所见》的水墨插画", "caption": "月黑见渔灯，孤光一点萤。"},
+  "cicada-child": {"alt": "《所见》的水墨插画", "caption": "牧童骑黄牛，歌声振林樾。"},
+  "jingwen": {"alt": "《赠刘景文》的水墨插画", "caption": "荷尽已无擎雨盖，菊残犹有傲霜枝。"},
+  "night-leaves": {"alt": "《夜书所见》的水墨插画", "caption": "萧萧梧叶送寒声，江上秋风动客情。"}
 };
 function illustration(p, detail=false) {
   const artId = p.id==='autumn-mountain-senior' ? 'autumn-mountain' : p.id;
