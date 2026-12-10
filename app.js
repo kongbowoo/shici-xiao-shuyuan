@@ -165,7 +165,17 @@ const illustrations = {
   "old-friend": {"alt": "《过故人庄》的水墨插画", "caption": "故人具鸡黍，邀我至田家。"},
   "long-march": {"alt": "《七律·长征》的水墨插画", "caption": "七律·长征"},
   "spring-day": {"alt": "《春日》的水墨插画", "caption": "胜日寻芳泗水滨，无边光景一时新。"},
-  "return-home": {"alt": "《回乡偶书》的水墨插画", "caption": "少小离家老大回，乡音无改鬓毛衰。"}
+  "return-home": {"alt": "《回乡偶书》的水墨插画", "caption": "少小离家老大回，乡音无改鬓毛衰。"},
+  "sand-river": {"alt": "《浪淘沙（其一）》的水墨插画", "caption": "九曲黄河万里沙，浪淘风簸自天涯。"},
+  "jiangnan-spring": {"alt": "《江南春》的水墨插画", "caption": "千里莺啼绿映红，水村山郭酒旗风。"},
+  "huyin": {"alt": "《书湖阴先生壁》的水墨插画", "caption": "茅檐长扫净无苔，花木成畦手自栽。"},
+  "cold-food": {"alt": "《寒食》的水墨插画", "caption": "春城无处不飞花，寒食东风御柳斜。"},
+  "cowherd-star": {"alt": "《迢迢牵牛星》的水墨插画", "caption": "迢迢牵牛星，皎皎河汉女。"},
+  "full-moon": {"alt": "《十五夜望月》的水墨插画", "caption": "中庭地白树栖鸦，冷露无声湿桂花。"},
+  "long-song": {"alt": "《长歌行》的水墨插画", "caption": "青青园中葵，朝露待日晞。"},
+  "horse": {"alt": "《马诗》的水墨插画", "caption": "大漠沙如雪，燕山月似钩。"},
+  "lime": {"alt": "《石灰吟》的水墨插画", "caption": "千锤万凿出深山，烈火焚烧若等闲。"},
+  "bamboo": {"alt": "《竹石》的水墨插画", "caption": "咬定青山不放松，立根原在破岩中。"}
 };
 function illustration(p, detail=false) {
   const artId = p.id==='autumn-mountain-senior' ? 'autumn-mountain' : p.id;
