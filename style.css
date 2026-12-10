@@ -156,7 +156,14 @@ select, input[type="search"] { width: 100%; min-width: 0; min-height: 44px; padd
 .question .muted { margin-bottom: 12px; }
 button.choice { display: flex; width: 100%; justify-content: flex-start; text-align: left; background: #f5f7f0; border-color: var(--border); color: var(--ink); margin-bottom: 9px; overflow-wrap: anywhere; }
 button.choice[aria-pressed="true"] { background: #deebdc; border-color: var(--green); }
-.feedback { background: var(--soft); border-radius: 8px; padding: 12px; margin: 12px 0; }
+.feedback:not(:empty) { display: grid; grid-template-columns: 36px minmax(0, 1fr); align-items: start; gap: 12px; margin: 12px 0; padding: 14px; border: 1px solid; border-radius: 10px; }
+.feedback-correct { color: #184936; background: #e8f4e9; border-color: #8ab7a0; }
+.feedback-incorrect { color: #762824; background: #fff0ea; border-color: #d9a29b; }
+.feedback-icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; color: #fff; font-family: system-ui, sans-serif; font-size: 1.55rem; font-weight: 800; line-height: 1; }
+.feedback-correct .feedback-icon { background: #216447; }
+.feedback-incorrect .feedback-icon { background: #9b332c; }
+.feedback strong { display: block; font-size: 1.125rem; line-height: 1.45; }
+.feedback p { margin-top: 4px; overflow-wrap: anywhere; }
 .question > .button + button { margin-left: 8px; }
 details + details { margin-top: 10px; }
 summary { cursor: pointer; }

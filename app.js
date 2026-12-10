@@ -421,7 +421,7 @@ function begin(items,label,retry) {
     const options=shuffle(q.options);
     main.innerHTML=heading(label,'第 '+(index+1)+' / '+queue.length+' 题 · '+p.title)+
       '<section class="panel question"><h2 id="prompt">'+q.prompt+'</h2><div aria-labelledby="prompt" role="group">'+options.map((value,i)=>'<button class="choice" aria-pressed="false" data-choice="'+i+'">'+value+'</button>').join('')+
-      '</div><p id="feedback" class="feedback" role="status" hidden></p><button id="check" disabled>提交答案</button><button id="next" hidden>'+(index+1===queue.length?'查看成绩':'下一题')+'</button></section>';
+      '</div><div id="feedback" class="feedback" role="status" aria-atomic="true"></div><button id="check" disabled>提交答案</button><button id="next" hidden>'+(index+1===queue.length?'查看成绩':'下一题')+'</button></section>';
     let selected=null;
     const check=document.querySelector('#check');
     const buttons=[...document.querySelectorAll('.choice')];
@@ -434,8 +434,12 @@ function begin(items,label,retry) {
       const correct=selected===q.correct;
       if(!correct) wrong.push({...q,selected});
       const feedback=document.querySelector('#feedback');
-      feedback.textContent=(correct?'回答正确。':'正确答案是“'+q.correct+'”。')+q.why;
-      feedback.hidden=false;
+      feedback.classList.add(correct?'feedback-correct':'feedback-incorrect');
+      feedback.innerHTML='<span class="feedback-icon" aria-hidden="true">'+(correct?'✓':'×')+'</span>'+
+        '<div><strong>'+(correct?'回答正确':'回答错误')+'</strong>'+
+        (correct?'':'<p class="feedback-answer"></p>')+'<p class="feedback-explanation"></p></div>';
+      if(!correct) feedback.querySelector('.feedback-answer').textContent='正确答案：'+q.correct;
+      feedback.querySelector('.feedback-explanation').textContent=q.why;
       buttons.forEach(button=>button.disabled=true);
       check.hidden=true;
       document.querySelector('#next').hidden=false;
