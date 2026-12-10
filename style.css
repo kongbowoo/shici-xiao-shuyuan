@@ -13,3 +13,7 @@
 .catalog-note{color:var(--muted);font-size:14px;margin-top:26px}
 .catalog-note a{white-space:nowrap;margin-left:8px}
 .stage-links{margin-top:20px}
+.card img,.poem-art img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.card img{border-radius:10px;margin-bottom:16px}
+.poem-art{margin:24px 0 0;max-width:760px;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--paper)}
+.poem-art figcaption{padding:12px 18px;text-align:center;color:var(--muted);font-family:"Noto Serif SC","Songti SC",serif;font-size:1.05rem}

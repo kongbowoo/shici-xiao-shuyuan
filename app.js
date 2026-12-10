@@ -49,9 +49,20 @@ function save() {
 function heading(title, subtitle) {
   return '<div class="page"><h1 tabindex="-1">'+title+'</h1><p>'+subtitle+'</p></div>';
 }
+const illustrations = {
+  moon: {alt:'月光穿过木窗，照在旅人身前的地面上', caption:'举头望明月，低头思故乡。'},
+  sea: {alt:'披着长袍的人立在礁石上，远望海浪与山岛', caption:'水何澹澹，山岛竦峙。'},
+  'red-cliff': {alt:'夕阳下的赤壁江岸，白浪撞向峭壁，远处一叶舟', caption:'乱石穿空，惊涛拍岸，卷起千堆雪。'}
+};
+function illustration(p, detail=false) {
+  const art = illustrations[p.id];
+  if (!art) return '';
+  const image = '<img src="art/'+p.id+'.webp" alt="'+art.alt+'" width="960" height="640" loading="lazy" decoding="async">';
+  return detail ? '<figure class="poem-art">'+image+'<figcaption>'+art.caption+'</figcaption></figure>' : image;
+}
 function card(p) {
   const preview = p.lines.length ? p.lines.slice(0,2).join('，')+'。' : '课内近现代诗词';
-  return '<article class="card"><span class="pill">'+volumeName(p.grade,p.term)+'</span><h3>'+p.title+'</h3><p>'+p.by+'</p><p>'+preview+'</p><a href="#poem/'+p.id+'">'+(progress.read.includes(p.id)?'复习这首诗':'学习这首诗')+'</a></article>';
+  return '<article class="card">'+illustration(p)+'<span class="pill">'+volumeName(p.grade,p.term)+'</span><h3>'+p.title+'</h3><p>'+p.by+'</p><p>'+preview+'</p><a href="#poem/'+p.id+'">'+(progress.read.includes(p.id)?'复习这首诗':'学习这首诗')+'</a></article>';
 }
 function gradeOptions(stage) {
   const grades = [...new Set(volumes.map(([grade])=>grade))];
@@ -113,7 +124,7 @@ function poem(p) {
     '<section class="panel"><h2>'+(p.translation?'逐句读懂':'读懂诗意')+'</h2>'+
     '<div id="guide">'+guide+'<p><strong>词语小注</strong>　'+p.note+'</p></div>'+
     '<button id="learned" '+(progress.read.includes(p.id)?'disabled':'')+'>'+(progress.read.includes(p.id)?'已标记学过':'标记为已学')+
-    '</button><a href="#quiz/'+p.id+'" class="button secondary">测一测这首诗（5 题）</a><p id="learn-status" role="status"></p></section></div>';
+    '</button><a href="#quiz/'+p.id+'" class="button secondary">测一测这首诗（5 题）</a><p id="learn-status" role="status"></p></section></div>'+illustration(p,true);
   const recite = document.querySelector('#recite');
   if (recite) recite.onclick = ()=>{
     const hide = recite.getAttribute('aria-pressed')==='false';
@@ -303,7 +314,7 @@ function render() {
   else if(view==='progress') records();
   else {
     main.replaceChildren(document.querySelector('#home').content.cloneNode(true));
-    document.querySelector('#recommended').innerHTML=['spring','tower','lake'].map(key=>card(poems.find(item=>item.id===key))).join('');
+    document.querySelector('#recommended').innerHTML=['moon','sea','red-cliff'].map(key=>card(poems.find(item=>item.id===key))).join('');
   }
   if(location.hash) focusTitle();
 }
